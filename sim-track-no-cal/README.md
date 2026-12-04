@@ -4,10 +4,8 @@ Simulate the tracking detectors and filter out events that are of particular int
 ## set up
 Building and pushing the image only needs to happen if we want to change
 the version of ldmx-sw (the `ldmx/pro` BASE image) or the track analyzer code itself.
-```
-podman image build . -t docker://ghcr.io/tomeichlersmith/ldmx-eat-tracking:v4.9.3-$(git -C chelsea-code rev-parse --short=8 HEAD)
-podman push docker://ghcr.io/tomeichlersmith/ldmx-eat-tracking:v4.9.3-$(git -C chelsea-code rev-parse --short=8 HEAD)
-```
+The `build-image` script in this directory runs the build and push commands assuming `podman`
+is installed and `podman login ghcr.io` has been completed.
 
 ## running
 create a simulating environment

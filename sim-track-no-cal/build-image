@@ -1,0 +1,8 @@
+#!/bin/sh
+
+set -o nounset
+set -o errexit
+
+sha="$(git -C chelsea-code rev-parse --short=8 HEAD)"
+podman image build . -t ghcr.io/tomeichlersmith/ldmx-eat-tracking:v4.9.3-${sha}
+podman push ghcr.io/tomeichlersmith/ldmx-eat-tracking:v4.9.3-${sha}
