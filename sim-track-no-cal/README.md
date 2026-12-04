@@ -12,8 +12,14 @@ create a simulating environment
 ```
 denv init ghcr.io/tomeichlersmith/ldmx-eat-tracking:v4.9.3-SHA
 ```
-The SHA refers to the commit SHA of `rodr1001/my_code` whiel the version is the ldmx-sw version.
+The SHA refers to the commit SHA of `rodr1001/my_code` while the version is the ldmx-sw version.
 The images that are options are stored on GHCR: https://github.com/users/tomeichlersmith/packages/container/package/ldmx-eat-tracking
+
+At the UMN cluster, you'll want to share the scratch area for use as a temporary directory.
+```
+denv config mounts /export/scratch
+denv config env set TMPDIR=/export/scratch
+```
 
 The configuration script for ldmx-sw is in this directory and should be run in the specialized
 container image built earlier in order to have access to Chelsea's track analyzer
