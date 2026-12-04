@@ -22,17 +22,14 @@ p = ldmxcfg.Process('simtrk')
 p.run = args.run_number
 p.max_events = args.nevents
 p.log_performance = True
-p.histogram_file = 'simtrk-histograms.root'
-p.output_files = [str(
-    args.out_dir / (
-        '_'.join([
+fileprefix = '_'.join([
             'category', 'inclusivenocals',
             'beam', '8gev',
             'nevents', string_counts(p.max_events),
             'run', f'{p.run:04d}'
-        ])+'.root'
-    )
-)]
+        ])
+p.histogram_file = str(args.out_dir / (fileprefix+'_histos.root'))
+p.output_files = [str(args.out_dir / (fileprefix+'_events.root'))]
 
 from LDMX.SimCore import simulator, generators, sensitive_detectors
 sim = simulator.Simulator('sim')
