@@ -5,7 +5,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('run_number', type=int, help='run number defining RNG seed')
 parser.add_argument('--out-dir', type=Path, default=Path.cwd(), help='directory to put output files')
 parser.add_argument('--nevents', type=int, default=1000000, help='number of single-electron events to sim')
-parser.add_argument('--geometry', choices=['v14','v15','v16'], default='v14', help='ldmx-det geometry to use')
+parser.add_argument('--geometry', choices=['v14','v15','v16'], default='v16', help='ldmx-det geometry to use')
 parser.add_argument('--no-skim', action='store_true', help='do NOT do the skimming')
 args = parser.parse_args()
 
