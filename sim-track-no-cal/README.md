@@ -28,3 +28,21 @@ that helps identify these "weird behavior" events (and keeps a small fraction of
 ```
 denv fire sim_track_no_cal.py 1 --nevents 10000
 ```
+
+## scale up
+Initial testing of time/disk usage depending on the number of events.
+
+log10(N) | HH:MM:SS | Space 
+---------|----------|---------
+       0 | 00:00:17 |   31193
+       1 | 00:00:17 |   31201
+       2 | 00:00:17 |   31210
+       3 | 00:00:27 |   99794
+       4 | 00:01:45 |  139053
+       5 | 00:14:19 |  165917
+       6 | 02:21:16 | 1230362
+
+Which means its (17s, 31kB) per run and (8.5ms, 1.23B) per EoT.
+Resulting in a total space requirement of ~12TB for 1e13 EoT but
+a few thousand years of CPU time.
+Further timing improvements would be required.
