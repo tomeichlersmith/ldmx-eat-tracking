@@ -5,6 +5,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument('run_number', type=int, help='run number defining RNG seed')
 parser.add_argument('--out-dir', type=Path, default=Path.cwd(), help='directory to put output files')
 parser.add_argument('--nevents', type=int, default=1000000, help='number of single-electron events to sim')
+parser.add_argument('--geometry', choices=['v14','v15','v16'], default='v14', help='ldmx-det geometry to use')
+parser.add_argument('--no-skim', action='store_true', help='do NOT do the skimming')
 args = parser.parse_args()
 
 args.out_dir.mkdir(exist_ok = True, parents = True)
@@ -26,6 +28,7 @@ fileprefix = '_'.join([
             'category', 'inclusivenocals',
             'beam', '8gev',
             'nevents', string_counts(p.max_events),
+            'geo', args.geometry,
             'run', f'{p.run:04d}'
         ])
 p.histogram_file = str(args.out_dir / (fileprefix+'_histos.root'))
@@ -33,7 +36,7 @@ p.output_files = [str(args.out_dir / (fileprefix+'_events.root'))]
 
 from LDMX.SimCore import simulator, generators, sensitive_detectors
 sim = simulator.Simulator('sim')
-sim.set_detector('ldmx-det-v14-8gev-no-cals', True)
+sim.set_detector(f'ldmx-det-{args.geometry}-8gev-no-cals', True)
 sim.generators = [
     generators.single_8gev_e_upstream_tagger()
 ]
@@ -52,7 +55,7 @@ sim.sensitive_detectors = [
 
 from LDMX.Tracking.full_tracking_sequence import full_tracking_sequence
 
-fts = full_tracking_sequence(detector="ldmx-det-v14-8gev")
+fts = full_tracking_sequence(detector=f"ldmx-det-{args.geometry}-8gev")
 
 # dropping truth_tracking to avoid extrapolation error messages
 # (and we don't need it, we want to see how the nominal setup works)
@@ -71,5 +74,6 @@ p.sequence = [
     ldmxcfg.make_processor("TrackAnalyzer", "TrackAnalyzer", "TrackAnalyzer")
 ]
 
-p.skim_default_is_drop()
-p.skim_consider('TrackAnalyzer')
+if not args.no_skim:
+    p.skim_default_is_drop()
+    p.skim_consider('TrackAnalyzer')
