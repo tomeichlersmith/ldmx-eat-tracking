@@ -1,0 +1,12 @@
+#!/bin/sh
+
+set -o nounset
+set -o errexit
+
+mkdir -p testout
+printf "N,Seconds,[HH:MM:]SS.S,Percent CPU,Exit Code\n" > scaleup-times.txt
+for n in 1 10 100 1000 10000 100000 1000000; do
+  /usr/bin/time --append --output=scaleup-times.txt --format="${n},%e,%E,%P,%x" \
+    denv fire sim-track-no-cal-cfg.py 1 --nevents ${n} --out-dir testout | tee testout/${n}.log
+done
+cat scaleup-times.txt
