@@ -46,3 +46,10 @@ Which means its (17s, 31kB) per run and (8.5ms, 1.23B) per EoT.
 Resulting in a total space requirement of ~12TB for 1e13 EoT but
 a few thousand years of CPU time.
 Further timing improvements would be required.
+
+The timing did not change when going to v16, but the space nearly
+doubled going from 1.2MB for 1e6 EoT up to 2.1MB. I don't think
+this is due to more events passing the skim because unskimmed
+100k event files went from 1.3GB to 2.0GB. I think there is just
+more "cruft" particles because we switched vacuum to air in some
+key gaps.
