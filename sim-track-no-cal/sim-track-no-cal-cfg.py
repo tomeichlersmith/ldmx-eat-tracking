@@ -23,7 +23,6 @@ from LDMX.Framework import ldmxcfg
 p = ldmxcfg.Process('simtrk')
 p.run = args.run_number
 p.max_events = args.nevents
-p.log_performance = True
 fileprefix = '_'.join([
             'category', 'inclusivenocals',
             'beam', '8gev',
